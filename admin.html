@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | The Quaid Legacy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav><a href="index.html">Back to Website</a></nav>
+
+  <section class="block">
+    <h2>Admin Panel (Demo)</h2>
+    <div class="card">
+      <h3>Add or Edit Question</h3>
+      <select id="level" class="quiz-btn">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+      <input id="question" class="quiz-btn" placeholder="Question">
+      <input id="opt0" class="quiz-btn" placeholder="Option 1">
+      <input id="opt1" class="quiz-btn" placeholder="Option 2">
+      <input id="opt2" class="quiz-btn" placeholder="Option 3">
+      <select id="answer" class="quiz-btn">
+        <option value="0">Correct answer: Option 1</option>
+        <option value="1">Correct answer: Option 2</option>
+        <option value="2">Correct answer: Option 3</option>
+      </select>
+      <button id="saveBtn" class="quiz-btn">Save Question</button>
+    </div>
+    <div class="cards" id="questionList"></div>
+  </section>
+
+  <div id="quizBox" hidden></div>
+  <script src="js/data.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/export.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/museum.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/quotes.js"></script>
+</body>
+</html>
