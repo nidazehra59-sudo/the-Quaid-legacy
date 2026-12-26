@@ -1,4 +1,4 @@
-(function () {
+;;;;(function () {
   const isAdmin = location.pathname.endsWith("admin.html");
   const defaults = [
     { text: "You are free; you are free to go to your temples", source: "Constituent Assembly, 11 August 1947" },
@@ -81,7 +81,7 @@
   }
   draw();
 })();
-(function () {
+;;;(function () {
   if (location.pathname.endsWith("admin.html")) return;
   const footer = document.querySelector("footer");
 
@@ -167,5 +167,83 @@
     a.href = c.toDataURL("image/png");
     a.download = "my-pledge.png";
     a.click();
+  });
+})()
+;;;(function () {
+  if (location.pathname.endsWith("admin.html")) return;
+  let lang = "en";
+  try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+
+  const btn = document.createElement("button");
+  btn.textContent = lang === "ur" ? "English" : "اردو";
+  btn.style.cssText = "background:#d4af37;border:none;border-radius:20px;padding:2px 16px;cursor:pointer";
+  btn.onclick = () => { localStorage.setItem("lang", lang === "ur" ? "en" : "ur"); location.reload(); };
+  document.querySelector("nav").appendChild(btn);
+  if (lang !== "ur") return;
+
+  const words = {
+    "Home": "صفحہ اول", "His Journey": "ان کا سفر", "Museum": "عجائب گھر", "Quiz": "کوئز", "Golden Words": "سنہری الفاظ",
+    "THE QUAID LEGACY": "قائد کی میراث", "A Nation. A Vision. An Eternal Legacy.": "ایک قوم۔ ایک خواب۔ ایک لازوال میراث۔",
+    "25 December 1876 – 11 September 1948": "۲۵ دسمبر ۱۸۷۶ – ۱۱ ستمبر ۱۹۴۸",
+    "Enter Experience": "آغاز کریں", "Explore the Legacy": "میراث کو دریافت کریں", "Digital Museum": "ڈیجیٹل عجائب گھر", "Knowledge Arena": "علمی مقابلہ",
+    "See the timeline below.": "نیچے ٹائم لائن دیکھیں۔", "See the gallery below.": "نیچے تصاویر دیکھیں۔", "Try the quiz below.": "نیچے کوئز حل کریں۔", "See the quotes below.": "نیچے اقوال دیکھیں۔",
+    "Choose your level:": "اپنا درجہ منتخب کریں:", "Beginner": "ابتدائی", "Intermediate": "درمیانہ", "Advanced": "اعلیٰ",
+    "Next": "اگلا", "✅ Correct!": "✅ درست!", "Your Result": "آپ کا نتیجہ", "Restart Quiz": "دوبارہ شروع کریں",
+    "🥇 Gold Badge": "🥇 سونے کا تمغہ", "🥈 Silver Badge": "🥈 چاندی کا تمغہ", "📘 Keep Learning": "📘 سیکھتے رہیں",
+    "Birth": "پیدائش", "Barrister": "بیرسٹر", "Lucknow Pact": "میثاقِ لکھنؤ", "Fourteen Points": "چودہ نکات", "Lahore Resolution": "قراردادِ لاہور", "Independence": "آزادی", "Final Year": "آخری سال",
+    "Born on 25 December in Karachi.": "۲۵ دسمبر کو کراچی میں پیدا ہوئے۔",
+    "Qualified as a barrister from Lincoln's Inn, London.": "لنکنز اِن، لندن سے بیرسٹر بنے۔",
+    "Played a key role in the agreement between the Congress and the Muslim League.": "کانگریس اور مسلم لیگ کے معاہدے میں اہم کردار ادا کیا۔",
+    "Presented proposals to protect the political rights of Muslims.": "مسلمانوں کے سیاسی حقوق کے تحفظ کے لیے تجاویز پیش کیں۔",
+    "The Muslim League passed the resolution under his leadership.": "ان کی قیادت میں مسلم لیگ نے قرارداد منظور کی۔",
+    "Pakistan was created and he became its first Governor-General.": "پاکستان بنا اور وہ پہلے گورنر جنرل بنے۔",
+    "Passed away on 11 September in Karachi.": "۱۱ ستمبر کو کراچی میں وفات پائی۔",
+    "Next Random Quote": "اگلا قول", "Copy": "کاپی", "Share on WhatsApp": "واٹس ایپ پر بھیجیں", "Download Card": "کارڈ ڈاؤن لوڈ کریں",
+    "Did You Know?": "کیا آپ جانتے ہیں؟", "Next Fact": "اگلی معلومات", "Memory Card Game": "یادداشت کا کھیل", "Match each year with its event.": "ہر سال کو اس کے واقعے سے ملائیں۔", "Correct match!": "درست جوڑی!", "Restart Game": "کھیل دوبارہ شروع کریں",
+    "My Pledge": "میرا عہد", "Download Pledge Certificate": "عہد نامہ ڈاؤن لوڈ کریں",
+    "The Quaid Legacy | A student tribute project, 2026": "قائد کی میراث | طالب علم کا خراجِ عقیدت، ۲۰۲۶"
+  };
+
+  const font = document.createElement("link");
+  font.rel = "stylesheet";
+  font.href = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap";
+  document.head.appendChild(font);
+  const style = document.createElement("style");
+  style.textContent = "body, h1, h2, h3, button, input { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.2; }";
+  document.head.appendChild(style);
+  document.documentElement.lang = "ur";
+  document.documentElement.dir = "rtl";
+
+  function translate() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const text = node.nodeValue.trim();
+      const year = text.match(/^(\d{4}) - (.+)$/);
+      if (words[text]) node.nodeValue = words[text];
+      else if (year && words[year[2]]) node.nodeValue = year[1] + " - " + words[year[2]];
+    }
+  }
+  translate();
+  new MutationObserver(translate).observe(document.body, { childList: true, subtree: true });
+})();
+;(function () {
+  if (location.pathname.endsWith("admin.html")) return;
+  const nav = document.querySelector("nav");
+  const langButton = nav.querySelector("button");
+  const urdu = document.documentElement.lang === "ur";
+  const links = [
+    ["facts", "Facts", "معلومات", "Did You Know?", "کیا آپ جانتے ہیں؟"],
+    ["game", "Games", "کھیل", "Memory Card Game", "یادداشت کا کھیل"],
+    ["pledge", "Pledge", "عہد", "My Pledge", "میرا عہد"]
+  ];
+  links.forEach(([id, english, urduName, heading, urduHeading]) => {
+    const title = [...document.querySelectorAll("h2")].find(h => h.textContent === heading || h.textContent === urduHeading);
+    if (!title) return;
+    title.parentElement.id = id;
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = urdu ? urduName : english;
+    nav.insertBefore(a, langButton);
   });
 })();
